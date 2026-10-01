@@ -8,6 +8,10 @@ Fork of `DiddiZ/mtg-proxies` (origin remote: `spawnia/mtg-proxies`, upstream: `D
 The `personal` branch bundles unmerged fixes plus a not-yet-upstreamed `--bleed` / `--gutter` / `--borderless-fill` print feature.
 The `mtg` consumer project installs from it via `uvx --from git+https://github.com/spawnia/mtg-proxies@personal`.
 
+JSONL bulk loading and its regression test now follow upstream after https://github.com/DiddiZ/mtg-proxies/pull/40.
+The remaining fork additions are stale image-cache eviction (including cropped variants), bleed/gutter printing, and resumable downloads with retries.
+Download-specific regression tests live in `tests/download_test.py`.
+
 ## Testing
 
 - Run tests with `uv run python -m pytest tests/` (CI runs plain `python -m pytest tests/` and does **not** run ruff).

@@ -158,16 +158,12 @@ def _get_database(database_name: str = "default_cards") -> list[dict]:
     if len(bulk_data) != 1:
         raise ValueError(f"Unknown database {database_name}")
 
-    bulk_url = bulk_data[0].get("download_uri") or bulk_data[0]["jsonl_download_uri"]
+    bulk_url = bulk_data[0]["jsonl_download_uri"]
     bulk_file = Path(get_file(bulk_url.split("/")[-1], bulk_url))
-    pickle_file = bulk_file.with_suffix(".pickle")
+    pickle_file = bulk_file.with_name(f"{bulk_file.stem}.pickle")
     if not pickle_file.is_file():  # Convert json to pickle
-        if bulk_file.suffixes[-2:] == [".jsonl", ".gz"]:
-            with gzip.open(bulk_file, "rt", encoding="utf-8") as json_file:
-                data = [json.loads(line) for line in json_file]
-        else:
-            with open(bulk_file, encoding="utf-8") as json_file:
-                data = json.load(json_file)
+        with gzip.open(bulk_file, "rt", encoding="utf-8") as json_file:
+            data = [json.loads(line) for line in json_file]
         with open(pickle_file, "wb") as pickle_file:
             pickle.dump(data, pickle_file, protocol=pickle.HIGHEST_PROTOCOL)
         return data
