@@ -63,9 +63,12 @@ def test_parsing(data_dir: Path) -> None:
             ],
         ),
         (  # Incomplete name (but unique)
-            "1 Counterspel (EMA) 43",
-            "1 Counterspell (EMA) 43",
-            ["WARNING: Misspelled card name 'Counterspel'. Assuming you mean 'Counterspell'."],
+            "1 Adorable Kitte (UST) 1",
+            "1 Adorable Kitten (UST) 1",
+            [
+                "WARNING: Misspelled card name 'Adorable Kitte'. Assuming you mean 'Adorable Kitten'.",
+                "COSMETIC: Silver border for 'Adorable Kitten (UST) 1'.",
+            ],
         ),
         (  # Incomplete name (ambiguous, few options)
             "1 Counterb",
@@ -77,7 +80,7 @@ def test_parsing(data_dir: Path) -> None:
             None,
             [
                 "ERROR: Unable to find card 'Counter'. Did you mean 'Cackling Counterpart', 'Counterspell', 'Counters',"
-                + " 'Countermand', 'Feral Encounter', 'Counterflux', ...?"
+                + " 'Countermand', 'Feral Encounter', 'Encounter the Unknown', ...?"
             ],
         ),
         (  # Non-black border with alternative
