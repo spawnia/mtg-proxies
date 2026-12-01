@@ -26,7 +26,7 @@ def test_get_database_supports_scryfall_jsonl_bulk_data(tmp_path: Path) -> None:
 
 
 @pytest.mark.parametrize(
-    ("id", "n_faces"),
+    ("card_id", "n_faces"),
     [
         ("76ac5b70-47db-4cdb-91e7-e5c18c42e516", 1),
         ("c470539a-9cc7-4175-8f7c-c982b6072b6d", 2),  # Modal double-faced
@@ -34,10 +34,10 @@ def test_get_database_supports_scryfall_jsonl_bulk_data(tmp_path: Path) -> None:
         ("6ee6cd34-c117-4d7e-97d1-8f8464bfaac8", 1),  # Flip
     ],
 )
-def test_get_faces(id: str, n_faces: int) -> None:
+def test_get_faces(card_id: str, n_faces: int) -> None:
     from mtg_proxies import scryfall
 
-    card = scryfall.card_by_id()[id]
+    card = scryfall.card_by_id()[card_id]
     faces = scryfall.get_faces(card)
 
     assert type(faces) is list
