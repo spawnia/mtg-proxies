@@ -63,9 +63,9 @@ def test_parsing(data_dir: Path) -> None:
             ],
         ),
         (  # Incomplete name (but unique)
-            "1 Counterspel (EMA) 43",
-            "1 Counterspell (EMA) 43",
-            ["WARNING: Misspelled card name 'Counterspel'. Assuming you mean 'Counterspell'."],
+            "1 Adorable Kitte (UST) 1",
+            "1 Adorable Kitten (UST) 1",
+            ["WARNING: Misspelled card name 'Adorable Kitte'. Assuming you mean 'Adorable Kitten'."],
         ),
         (  # Incomplete name (ambiguous, few options)
             "1 Counterb",
