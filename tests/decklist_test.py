@@ -77,7 +77,7 @@ def test_parsing(data_dir: Path) -> None:
             None,
             [
                 "ERROR: Unable to find card 'Counter'. Did you mean 'Cackling Counterpart', 'Counterspell', 'Counters',"
-                + " 'Countermand', 'Feral Encounter', 'Counterflux', ...?"
+                + " 'Countermand', 'Feral Encounter', 'Encounter the Unknown', ...?"
             ],
         ),
         (  # Non-black border with alternative
