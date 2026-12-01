@@ -1,4 +1,7 @@
+import gzip
 import os
+from pathlib import Path
+from unittest.mock import patch
 
 import pytest
 
@@ -16,7 +19,7 @@ def test_get_image_evicts_stale_cache() -> None:
 
     get_image(_IMAGE_URI, silent=True)
 
-    assert os.path.getmtime(path) > _TIMESTAMP - 1, "stale cached file should have been re-downloaded"
+    assert Path(path).stat().st_mtime > _TIMESTAMP - 1, "stale cached file should have been re-downloaded"
 
 
 def test_get_image_evicts_stale_cropped_variants() -> None:
@@ -49,7 +52,27 @@ def test_get_image_keeps_fresh_cache() -> None:
 
     get_image(_IMAGE_URI, silent=True)
 
-    assert os.path.getmtime(path) == _TIMESTAMP + 1, "fresh cached file should not be re-downloaded"
+    assert Path(path).stat().st_mtime == _TIMESTAMP + 1, "fresh cached file should not be re-downloaded"
+
+
+def test_get_database_supports_scryfall_jsonl_bulk_data(tmp_path: Path) -> None:
+    from mtg_proxies.scryfall import scryfall
+
+    download_url = "https://data.scryfall.io/default-cards/default-cards.jsonl.gz"
+    bulk_file = tmp_path / "default-cards.jsonl.gz"
+
+    with gzip.open(bulk_file, "wt") as f:
+        f.write('{"name": "Lightning Bolt"}\n')
+
+    with (
+        patch.object(
+            scryfall, "depaginate", return_value=[{"type": "default_cards", "jsonl_download_uri": download_url}]
+        ),
+        patch.object(scryfall, "get_file", return_value=str(bulk_file)),
+    ):
+        scryfall._get_database.cache_clear()
+        assert scryfall._get_database() == [{"name": "Lightning Bolt"}]
+        scryfall._get_database.cache_clear()
 
 
 @pytest.mark.parametrize(
