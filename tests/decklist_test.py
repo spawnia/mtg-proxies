@@ -138,6 +138,7 @@ def test_parse_decklist_warnings(line: str, expected_card_name: str | None, expe
 
     decklist, ok, warnings = parse_decklist_stream(StringIO(f"{line}\n"))
 
+    assert [str(w) for w in warnings] == expected_warnings
     assert len(decklist.entries) == 1  # One line input, so one entry
     if expected_card_name is None:  # There was an error, so no valid card
         assert not ok
